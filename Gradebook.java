@@ -218,18 +218,19 @@ public class Gradebook {
 
         // Initialize GradeTree and insert grade thresholds
         GradeTree gradeTree = new GradeTree();
-        gradeTree.insert(97, "A+");
-        gradeTree.insert(93, "A");
-        gradeTree.insert(90, "A-");
-        gradeTree.insert(87, "B+");
-        gradeTree.insert(83, "B");
-        gradeTree.insert(80, "B-");
+        // Inserted middle-first so the tree is balanced (height 4 instead of 13)
         gradeTree.insert(77, "C+");
-        gradeTree.insert(73, "C");
-        gradeTree.insert(70, "C-");
-        gradeTree.insert(67, "D+");
+        gradeTree.insert(90, "A-");
         gradeTree.insert(63, "D");
+        gradeTree.insert(83, "B");
+        gradeTree.insert(97, "A+");
+        gradeTree.insert(70, "C-");
         gradeTree.insert(60, "D-");
+        gradeTree.insert(80, "B-");
+        gradeTree.insert(87, "B+");
+        gradeTree.insert(93, "A");
+        gradeTree.insert(73, "C");
+        gradeTree.insert(67, "D+");
         gradeTree.insert(0, "F");
 
 

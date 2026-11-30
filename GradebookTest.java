@@ -12,7 +12,7 @@ public class GradebookTest {
         map_of_assignments.put("Lab 2", new Assignment("Lab 2", "Lab", 45, 50));
 
         double[] result = Gradebook.num_of_labs(map_of_assignments);
-        assertEquals(2, result[0]);
+        assertEquals(2, result[0], 0.01);
         assertEquals(95, result[1], 0.01);
         assertEquals(104, result[2], 0.01);
     }
@@ -34,7 +34,7 @@ public class GradebookTest {
         map_of_assignments.put("Quiz 2", new Assignment("Quiz 2", "Quiz", 18, 20));
 
         double[] result = Gradebook.num_of_quizes(map_of_assignments);
-        assertEquals(2, result[0]);
+        assertEquals(2, result[0], 0.01);
         assertEquals(34, result[1], 0.01);
         assertEquals(38, result[2], 0.01);
     }
@@ -78,6 +78,37 @@ public class GradebookTest {
         double final_dec = 0.80;
 
         double final_number_grade = Gradebook.final_num_grade(lab_weight, avg_lab, quiz_weight, avg_quiz, final_weight, final_dec);
-        assertEquals(87.50, final_number_grade, 0.01);
+        // 0.50*0.90 + 0.20*0.85 + 0.30*0.80 = 0.86 -> 86.0
+        assertEquals(86.0, final_number_grade, 0.01);
+    }
+
+    @Test
+    public void testGradeTreeLetterGrades() {
+        // Insert thresholds in a scrambled order to make sure the search
+        // does not depend on insertion order
+        GradeTree gradeTree = new GradeTree();
+        gradeTree.insert(77, "C+");
+        gradeTree.insert(90, "A-");
+        gradeTree.insert(63, "D");
+        gradeTree.insert(83, "B");
+        gradeTree.insert(97, "A+");
+        gradeTree.insert(70, "C-");
+        gradeTree.insert(60, "D-");
+        gradeTree.insert(80, "B-");
+        gradeTree.insert(87, "B+");
+        gradeTree.insert(93, "A");
+        gradeTree.insert(73, "C");
+        gradeTree.insert(67, "D+");
+        gradeTree.insert(0, "F");
+
+        assertEquals("A+", gradeTree.getLetterGrade(100));
+        assertEquals("A+", gradeTree.getLetterGrade(97));
+        assertEquals("A", gradeTree.getLetterGrade(96.9));
+        assertEquals("B+", gradeTree.getLetterGrade(87.0));
+        assertEquals("B", gradeTree.getLetterGrade(85));
+        assertEquals("C", gradeTree.getLetterGrade(75));
+        assertEquals("D-", gradeTree.getLetterGrade(60));
+        assertEquals("F", gradeTree.getLetterGrade(59.9));
+        assertEquals("F", gradeTree.getLetterGrade(0));
     }
 }
